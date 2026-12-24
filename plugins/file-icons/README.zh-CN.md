@@ -10,7 +10,7 @@
 
 规则来自 `file-icons` 2.1.47 的 2089 条文件规则。其 903 个图标类中，854 个有可再分发的 SVG 形状，其中 776 个可以通过字面扩展名或完整文件名规则命中，已全部包含。每个图标使用为其贡献最多映射的那条规则的颜色。
 
-> **当前 Winc 限制。** Winc 每个插件最多允许 64 个 `fileIcons` 条目（`crates/winc-config/src/plugin/file_icons.rs` 的 `MAX_FILE_ICONS`，清单 schema 和 winc-registry 中为 `maxItems: 64`），因此本清单在 [DEEIX-AI/Winc#2792](https://github.com/DEEIX-AI/Winc/issues/2792) 解决前超出 schema 限制。`node tools/build.mjs --limit 64` 可重新生成 1.0.0 版的 64 条目子集，用于当前 schema。
+> **当前 Winc 限制。** Winc 每个插件最多允许 64 个 `fileIcons` 条目（`crates/winc-config/src/plugin/file_icons.rs` 的 `MAX_FILE_ICONS`，清单 schema 和 winc-registry 中为 `maxItems: 64`），因此本清单在 [DEEIX-AI/Winc#2792](https://github.com/DEEIX-AI/Winc/issues/2792) 解决前超出 schema 限制。`node tools/build.mjs --limit 64` 可生成符合当前 schema 的 64 条目子集。
 
 以下内容无法用声明式清单表达，未包含在内：
 

@@ -31,7 +31,7 @@ node tools/build.mjs \
   --octicons ../_sources/octicons
 ```
 
-Sources are optional arguments; the defaults are the sibling paths shown above. `--report-only` prints the selection statistics without writing files, and `--verbose` lists every chosen icon with its colour and mapping counts. The default build emits the complete catalogue (776 icons, 777 entries); `--limit N` restricts the selection to the N highest-coverage icons, and `--limit 64` rebuilds the 1.0.0 subset that fits the current 64-entry manifest cap (see DEEIX-AI/Winc#2792).
+Sources are optional arguments; the defaults are the sibling paths shown above. `--report-only` prints the selection statistics without writing files, and `--verbose` lists every chosen icon with its colour and mapping counts. The default build emits the complete catalogue (776 icons, 777 entries); `--limit N` restricts the selection to the N highest-coverage icons, and `--limit 64` rebuilds the 64-entry subset that fits the current 64-entry manifest cap (see DEEIX-AI/Winc#2792).
 
 Sources used for version 1.1.0:
 

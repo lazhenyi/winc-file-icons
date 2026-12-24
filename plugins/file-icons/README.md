@@ -10,7 +10,7 @@ This release ships 776 colour SVG icons in 777 `fileIcons` entries. Together the
 
 The rules come from the 2089 file rules of `file-icons` 2.1.47. Of its 903 icon classes, 854 have a redistributable SVG shape; 776 of them are reachable through literal extension or complete-file-name rules and are all included here. Each icon is drawn in the colour of the rule that contributes most of its mappings.
 
-> **Current Winc limit.** Winc caps a plugin at 64 `fileIcons` entries (`MAX_FILE_ICONS` in `crates/winc-config/src/plugin/file_icons.rs`; `maxItems: 64` in the manifest schema and in winc-registry), so this manifest is ahead of the schema until [DEEIX-AI/Winc#2792](https://github.com/DEEIX-AI/Winc/issues/2792) is resolved. `node tools/build.mjs --limit 64` builds the 64-entry subset of release 1.0.0 for the current schema.
+> **Current Winc limit.** Winc caps a plugin at 64 `fileIcons` entries (`MAX_FILE_ICONS` in `crates/winc-config/src/plugin/file_icons.rs`; `maxItems: 64` in the manifest schema and in winc-registry), so this manifest is ahead of the schema until [DEEIX-AI/Winc#2792](https://github.com/DEEIX-AI/Winc/issues/2792) is resolved. `node tools/build.mjs --limit 64` builds a 64-entry subset for the current schema.
 
 Not included, because the declarative manifest cannot express them:
 

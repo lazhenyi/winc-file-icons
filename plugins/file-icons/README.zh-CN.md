@@ -6,20 +6,22 @@
 
 ## 包含内容
 
-本版本在 64 个 `fileIcons` 条目中提供 63 个彩色 SVG 图标，共覆盖 **857 个扩展名**和 **521 个完整文件名**（1378 条映射）。
+本版本提供 776 个彩色 SVG 图标，分布在 777 个 `fileIcons` 条目中，共覆盖 **2004 个扩展名**和 **1029 个完整文件名**：声明式格式能表达的 3294 条映射中的 3033 条（92.1%）。
 
-Winc 规定每个插件最多 64 个 `fileIcons` 条目、每条最多 128 个扩展名和 128 个文件名，因此这里是从 Atom 包中精选的子集，而非完整图标表。图标按映射数量贪心选取自 `file-icons` 2.1.47 的 2089 条文件规则，每个图标使用为其贡献最多映射的那条规则的颜色。合计覆盖声明式格式所能表达的映射的 41.8%。
+规则来自 `file-icons` 2.1.47 的 2089 条文件规则。其 903 个图标类中，854 个有可再分发的 SVG 形状，其中 776 个可以通过字面扩展名或完整文件名规则命中，已全部包含。每个图标使用为其贡献最多映射的那条规则的颜色。
+
+> **当前 Winc 限制。** Winc 每个插件最多允许 64 个 `fileIcons` 条目（`crates/winc-config/src/plugin/file_icons.rs` 的 `MAX_FILE_ICONS`，清单 schema 和 winc-registry 中为 `maxItems: 64`），因此本清单在 [DEEIX-AI/Winc#2792](https://github.com/DEEIX-AI/Winc/issues/2792) 解决前超出 schema 限制。`node tools/build.mjs --limit 64` 可重新生成 1.0.0 版的 64 条目子集，用于当前 schema。
 
 以下内容无法用声明式清单表达，未包含在内：
 
 - 无法化简为固定扩展名或完整文件名的正则规则（例如 `gruntfile.*.(?:[cm]?js|jsx)`）；
 - 按完整路径而非文件名匹配的规则；
 - Atom 包的动态检测：hashbang、modeline、语法作用域、`.gitattributes` 属性和文件签名；
-- 没有可再分发许可的 SVG 形状的图标。
+- 49 个没有可再分发 SVG 形状的图标类，以及 78 个名字只能由上述表达式匹配或已被更高优先级规则占用的图标类（261 条字面映射没有带形状的图标）。
 
 ## 包含的图标
 
-`code`、`image`、`bazel`、`terminal`、`pypi`、`database`、`config`、`ruby`、`zip`、`lefthook`、`sublime`、`tex`、`binary`、`model`、`asm-intel`、`vs`、`remark`、`sql`、`python`、`js`、`book`、`nsri`、`tailwind`、`video`、`checklist`、`manpage`、`openoffice`、`perl6`、`visio`、`dna`、`gear`、`unity3d`、`antwar`、`backbone`、`chartjs`、`markdown`、`moment`、`quasar`、`requirejs`、`storybook`、`xojo`、`appstore`、`pascal`、`postscript`、`textmate`、`bnf`、`clojure`、`font`、`font-bitmap`、`karma`、`package`、`postcss`、`vertex`、`ai`、`c`、`emacs`、`excel`、`fortran`、`graphql`、`kicad`、`matlab`、`snapsvg`、`access`。
+全部 776 个图标位于 [`icons/`](icons)，[`plugin.json`](plugin.json) 列出了每个图标对应的扩展名和完整文件名。`code` 有 139 个扩展名，为遵守每条目 128 项的上限被拆成两条。
 
 ## 兼容性
 

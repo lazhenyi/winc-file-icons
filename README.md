@@ -8,13 +8,14 @@ The installable plugin lives in [`plugins/file-icons`](plugins/file-icons). See 
 
 ```text
 plugins/file-icons/
-├── plugin.json        manifest with 64 fileIcons entries
+├── plugin.json        manifest with 777 fileIcons entries
 ├── README.md          plugin description (English)
 ├── README.zh-CN.md    plugin description (Simplified Chinese)
 ├── CHANGELOG.md
 ├── LICENSE            MIT AND ISC, with third-party notices
 └── icons/*.svg        one recoloured SVG per icon
 tools/build.mjs        generator (Node.js 18+, no dependencies)
+tools/overrides/       pre-optimised shapes for icons that need a stronger minifier
 ```
 
 ## Rebuilding
@@ -30,9 +31,9 @@ node tools/build.mjs \
   --octicons ../_sources/octicons
 ```
 
-Sources are optional arguments; the defaults are the sibling paths shown above. `--report-only` prints the selection statistics without writing files, and `--verbose` lists every chosen icon with its colour and mapping counts.
+Sources are optional arguments; the defaults are the sibling paths shown above. `--report-only` prints the selection statistics without writing files, and `--verbose` lists every chosen icon with its colour and mapping counts. The default build emits the complete catalogue (776 icons, 777 entries); `--limit N` restricts the selection to the N highest-coverage icons, and `--limit 64` rebuilds the 1.0.0 subset that fits the current 64-entry manifest cap (see DEEIX-AI/Winc#2792).
 
-Sources used for version 1.0.0:
+Sources used for version 1.1.0:
 
 | Source | Revision | License |
 | --- | --- | --- |
@@ -47,9 +48,9 @@ Devicons 1.8.0 is the last release with the `!SVG/` folder matching the v1 codep
 ## How the selection works
 
 1. Rules from the compiled `file-icons` table are reduced to literal extensions and complete file names when their regular expression is simple enough to expand; the remaining rules (complex patterns, path matches, dynamic detectors) are dropped.
-2. Every icon with a matching SVG in one of the four shape sources is a candidate. Icons are picked greedily (64 entries, 41.8% of the convertible mappings) so each pick adds the most new mappings.
+2. Every icon with a matching SVG in one of the four shape sources is a candidate. The default build selects every icon reachable through literal rules (776 icons, 3033 of 3294 convertible mappings, 92.1%); `--limit N` picks the N icons with the most new mappings instead.
 3. Each selected icon gets the colour that contributes most of its mappings, evaluated with the palette and dark-theme adjustments of `styles/colours.less`.
-4. SVG shapes are recoloured (fills and strokes replaced, root `fill` added), stripped of XML boilerplate, minified and checked against the 16 KiB per-icon limit.
+4. SVG shapes are recoloured (fills and strokes replaced, root `fill` added), stripped of XML boilerplate, minified and checked against the 16 KiB per-icon limit. Shapes over the limit get rounded path numbers and minimal separators; `tools/overrides/lex.svg` is an svgo `--multipass --precision=0` copy of the upstream Lex shape that only fits after that stronger pass.
 
 ## License
 

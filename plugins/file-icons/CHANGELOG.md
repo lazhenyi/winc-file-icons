@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.0
+
+- Ship the full catalogue: 776 colour SVG icons in 777 `fileIcons` entries,
+  covering 2004 extensions and 1029 complete file names (3033 of 3294
+  declarative mappings, 92.1%), converted from the Atom file-icons 2.1.47
+  rule table.
+- Drop file names that Winc rejects when reading a manifest (the trailing-dot
+  variants `.drawio.`, `tmac.` and `.yaspellerrc.`).
+- Add `tools/overrides/lex.svg`, an svgo-optimised copy of the upstream Lex
+  shape so it fits the 16 KiB per-icon limit; the other oversized shapes
+  (GNU, OpenBSD, PointWise) are compacted by the builder itself.
+- Note the upstream 64-entry cap (DEEIX-AI/Winc#2792); the 1.0.0 subset can
+  still be built with `--limit 64`.
+
 ## 1.0.0
 
 - First release. 63 colour SVG icons in 64 `fileIcons` entries, covering 857

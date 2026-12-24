@@ -33,7 +33,11 @@ const MFIXX = path.resolve(args.mfixx ?? path.join(REPO, "../_sources/mfixx"));
 const DEVICONS = path.resolve(args.devicons ?? path.join(REPO, "../_sources/devicons-legacy"));
 const OCTICONS = path.resolve(args.octicons ?? path.join(REPO, "../_sources/octicons"));
 const OUT = path.resolve(args.out ?? path.join(REPO, "plugins/file-icons"));
-const LIMIT = Number(args.limit ?? 64);
+const OVERRIDES = path.join(HERE, "overrides");
+// Winc's manifest schema caps `fileIcons` at 64 entries, which is far fewer than the
+// number of icons in file-icons/atom. The default build emits the full set (776 icons,
+// 773 entries); pass `--limit 64` for the curated subset that fits the current schema.
+const LIMIT = Number(args.limit ?? 1024);
 const NAME_WEIGHT = Number(args["name-weight"] ?? 1);
 const REPORT_ONLY = args["report-only"] === true;
 const MAX_BYTES = 16 * 1024;
@@ -350,6 +354,18 @@ function buildPalette() {
 // 5. Selection
 // ---------------------------------------------------------------------------
 
+// Winc validates extension and file name syntax when it reads a manifest.
+function validExtension(ext) {
+  return !ext.endsWith(" ") && ext.split(".").every((part) => part !== "" && !/[\x00-\x1f/\\:<>"|?*]/.test(part));
+}
+
+function validFileName(name) {
+  if (name === "" || name.endsWith(".") || name.endsWith(" ") || /[\x00-\x1f\\:<>"|?*]/.test(name)) return false;
+  const stem = name.split(".")[0].toUpperCase();
+  if (["CON", "PRN", "AUX", "NUL"].includes(stem)) return false;
+  return !["COM", "LPT"].some((prefix) => stem.startsWith(prefix) && /^[1-9¹²³]$/.test(stem.slice(prefix.length)));
+}
+
 function collectItems(rules, resolve) {
   const ext = new Map(), names = new Map();
   const stats = { rules: rules.length, extRules: 0, nameRules: 0, complex: 0, pathRules: 0 };
@@ -363,6 +379,7 @@ function collectItems(rules, resolve) {
       stats.extRules++;
       for (const s of ex) {
         const key = s.slice(1).toLowerCase();
+        if (!validExtension(key)) continue;
         if (!ext.has(key)) ext.set(key, []);
         const list = ext.get(key);
         if (!list.some((c) => c.cls === cand.cls)) list.push(cand);
@@ -370,6 +387,7 @@ function collectItems(rules, resolve) {
     } else if (aEnd && aStart) {
       stats.nameRules++;
       for (const s of ex) {
+        if (!validFileName(s)) continue;
         if (!names.has(s)) names.set(s, []);
         const list = names.get(s);
         if (!list.some((c) => c.cls === cand.cls)) list.push(cand);
@@ -429,6 +447,34 @@ function selectItems(items, limit, nameWeight) {
 // 6. SVG output
 // ---------------------------------------------------------------------------
 
+/** Formats a number with at most `dec` decimals, dropping redundant zeros. */
+function formatNumber(value, dec) {
+  let s = value.toFixed(dec);
+  if (s.includes(".")) s = s.replace(/0+$/, "").replace(/\.$/, "");
+  if (s === "-0") return "0";
+  if (s.startsWith("0.")) return s.slice(1);
+  if (s.startsWith("-0.")) return "-" + s.slice(2);
+  return s;
+}
+
+/** Rounds the numbers of a path `d` value and drops separators that SVG does not require. */
+function compactPathData(d, dec) {
+  const token = /([MmLlHhVvCcSsQqTtAaZz])|(-?\d*\.?\d+(?:e[-+]?\d+)?)/gi;
+  let out = "", prev = null, m;
+  while ((m = token.exec(d))) {
+    if (m[1]) { out += m[1]; prev = null; continue; }
+    const s = formatNumber(parseFloat(m[2]), dec);
+    if (prev === null || s[0] === "-" || (s[0] === "." && prev.includes("."))) out += s;
+    else out += " " + s;
+    prev = s;
+  }
+  return out;
+}
+
+function compactPaths(t, dec) {
+  return t.replace(/\bd="([^"]*)"/g, (m, d) => `d="${compactPathData(d, dec)}"`);
+}
+
 function renderSvg(raw, hex, strict) {
   let t = raw;
   t = t.replace(/^\uFEFF/, "");
@@ -449,9 +495,11 @@ function renderSvg(raw, hex, strict) {
   // Minify.
   t = t.replace(/>\s+</g, "><").replace(/\s{2,}/g, " ").trim() + "\n";
   if (Buffer.byteLength(t) > MAX_BYTES) {
-    // Second pass: drop unneeded precision from coordinates.
-    const shrunk = t.replace(/(\d+\.\d{3,})/g, (n) => String(Math.round(Number(n) * 100) / 100));
-    if (Buffer.byteLength(shrunk) <= MAX_BYTES) return shrunk;
+    // Drop precision from path coordinates and redundant separators until the file fits.
+    for (const dec of [2, 1, 0]) {
+      const shrunk = compactPaths(t, dec);
+      if (Buffer.byteLength(shrunk) <= MAX_BYTES) return shrunk;
+    }
     if (strict) throw new Error("SVG exceeds 16 KiB");
     return null;
   }
@@ -526,7 +574,10 @@ function main() {
   fs.mkdirSync(iconsOut, { recursive: true });
   const oversized = [];
   for (const e of entries) {
-    const raw = readText(e.file);
+    // A few upstream shapes with thousands of path points only fit 16 KiB after an
+    // external optimiser pass; those pre-optimised copies live in tools/overrides/.
+    const override = path.join(OVERRIDES, `${e.cls}.svg`);
+    const raw = readText(fs.existsSync(override) ? override : e.file);
     const svg = renderSvg(raw, e.hex, false);
     if (!svg) { oversized.push(e.cls); continue; }
     fs.writeFileSync(path.join(iconsOut, `${e.cls}.svg`), svg);
@@ -540,7 +591,7 @@ function main() {
     type: "declarative",
     id: "lazhenyi.file-icons",
     name: "File Icons",
-    version: "1.0.0",
+    version: "1.1.0",
     winc: ">=0.3.1031",
     license: "MIT AND ISC",
     description: "Colourful file-type icons for the file tree, Git views, editor tabs, quick open and search results. A declarative port of the Atom file-icons package.",

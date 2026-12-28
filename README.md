@@ -1,6 +1,6 @@
 # winc-file-icons
 
-Colourful file-type icons for [Winc](https://github.com/DEEIX-AI/Winc), packaged as a declarative plugin. A port of Atom's [`file-icons`](https://github.com/file-icons/atom) package to the `contributes.fileIcons` manifest field.
+Colourful file and folder icons for [Winc](https://github.com/DEEIX-AI/Winc), packaged as a declarative plugin. Icons and associations come from [Atom Material Icons](https://github.com/AtomMaterialUI/a-file-icon-idea) (`a-file-icon-idea`, whose icons are generated from its `iconGenerator` submodule).
 
 The installable plugin lives in [`plugins/file-icons`](plugins/file-icons). See its [README](plugins/file-icons/README.md) for features, the included icons and license notes.
 
@@ -8,50 +8,40 @@ The installable plugin lives in [`plugins/file-icons`](plugins/file-icons). See 
 
 ```text
 plugins/file-icons/
-├── plugin.json        manifest with 777 fileIcons entries
-├── README.md          plugin description (English)
-├── README.zh-CN.md    plugin description (Simplified Chinese)
+├── plugin.json             manifest with 1626 fileIcons and 1763 directoryIcons entries
+├── README.md               plugin description (English)
+├── README.zh-CN.md         plugin description (Simplified Chinese)
 ├── CHANGELOG.md
-├── LICENSE            MIT AND ISC, with third-party notices
-└── icons/*.svg        one recoloured SVG per icon
-tools/build.mjs        generator (Node.js 18+, no dependencies)
-tools/overrides/       pre-optimised shapes for icons that need a stronger minifier
+├── LICENSE                 MIT, with third-party notice
+├── icons/files/*.svg      1626 file icons
+└── icons/folders/*.svg    385 folder icons
+tools/build.mjs             generator (Node.js 18+, no dependencies)
 ```
 
 ## Rebuilding
 
-`tools/build.mjs` reads the upstream data and writes `plugin.json` and `icons/*.svg`. It parses the compiled icon database of the Atom package as plain text and never executes code from the source checkouts.
+`tools/build.mjs` reads the upstream JSON associations and SVG sources and writes `plugin.json` and `icons/{files,folders}/*.svg`. It reads the source files as plain data and never executes code from the source repository.
 
 ```sh
-node tools/build.mjs \
-  --atom ../file-icons-atom \
-  --icons ../file-icons-icons \
-  --mfixx ../_sources/mfixx \
-  --devicons ../_sources/devicons-legacy \
-  --octicons ../_sources/octicons
+node tools/build.mjs --source ../_sources/a-file-icon-idea
 ```
 
-Sources are optional arguments; the defaults are the sibling paths shown above. `--report-only` prints the selection statistics without writing files, and `--verbose` lists every chosen icon with its colour and mapping counts. The default build emits the complete catalogue (776 icons, 777 entries); `--limit N` restricts the selection to the N highest-coverage icons, and `--limit 64` rebuilds the 64-entry subset that fits the current 64-entry manifest cap (see DEEIX-AI/Winc#2792).
+`--source` accepts either the `a-file-icon-idea` checkout or its `iconGenerator` submodule folder; the default is the sibling path `../_sources/a-file-icon-idea/iconGenerator`. `--report-only` prints the conversion statistics without writing files, `--verbose` lists every written icon and its size, and `--out` writes to another folder.
 
-Sources used for version 1.1.0:
+Sources used for version 2.0.0:
 
 | Source | Revision | License |
 | --- | --- | --- |
-| [file-icons/atom](https://github.com/file-icons/atom) 2.1.47 | `d2ead27a6e6fe5a1b65773ba090898affa40e6a0` | MIT |
-| [file-icons/icons](https://github.com/file-icons/icons) | `e6e6e6ac8cb1d91867167c228c00a667f4d47101` | ISC |
-| [file-icons/MFixx](https://github.com/file-icons/MFixx) | `aabb5badb3fbf70ea2446794126e4247e184d653` | MIT |
-| [vorillaz/devicons](https://github.com/vorillaz/devicons) 1.8.0 | `b574cde5e737e75e32a30b7867a4a99ff42a30a0` | MIT |
-| [primer/octicons](https://github.com/primer/octicons) 2.4.0 | `b027d2d12b24749db5bbe05da6029ebd198a09b9` | MIT |
-
-Devicons 1.8.0 is the last release with the `!SVG/` folder matching the v1 codepoints; later releases rewrote the repository.
+| [AtomMaterialUI/a-file-icon-idea](https://github.com/AtomMaterialUI/a-file-icon-idea) | `c9b835e5c3ddb379428fc4db6014c99abb3b02aa` | MIT |
+| [AtomMaterialUI/iconGenerator](https://github.com/AtomMaterialUI/iconGenerator) (submodule) | `c5bfd2b69138b7dfff31b44b638f561967a2c87f` | MIT |
 
 ## How the selection works
 
-1. Rules from the compiled `file-icons` table are reduced to literal extensions and complete file names when their regular expression is simple enough to expand; the remaining rules (complex patterns, path matches, dynamic detectors) are dropped.
-2. Every icon with a matching SVG in one of the four shape sources is a candidate. The default build selects every icon reachable through literal rules (776 icons, 3033 of 3294 convertible mappings, 92.1%); `--limit N` picks the N icons with the most new mappings instead.
-3. Each selected icon gets the colour that contributes most of its mappings, evaluated with the palette and dark-theme adjustments of `styles/colours.less`.
-4. SVG shapes are recoloured (fills and strokes replaced, root `fill` added), stripped of XML boilerplate, minified and checked against the 16 KiB per-icon limit. Shapes over the limit get rounded path numbers and minimal separators; `tools/overrides/lex.svg` is an svgo `--multipass --precision=0` copy of the upstream Lex shape that only fits after that stronger pass.
+1. File associations come from `icon_associations.json`; folder associations come from `folder_associations.json`. Winc matches literal extensions, complete file names and complete folder names, so each rule's `fileNames` and `folderNames` list is reduced to that form: `*.ext` becomes an extension and a token without `*` or `/` becomes a complete name. Rules whose `pattern` contains `/` (path-scoped) are skipped, as are tokens containing `/` or other wildcards.
+2. The highest `priority` rule wins a name; equal priorities keep the earlier rule. Icons whose SVG shape is missing in the source are skipped (`groovyfile.svg`).
+3. A folder whose name equals an SVG icon file name also uses that icon: folder associations win, then folder icon names, then file icon names (which reuse the file icon). The file icon reuse accounts for 1378 of the 1763 `directoryIcons` entries.
+4. SVG shapes are stripped of XML boilerplate, comments and `data-*` attributes, and minified. Shapes over the 16 KiB per-icon limit get rounded path numbers and minimal separators; `koka`, `leo`, `lex` (file and folder shapes) and `subatom` (folder shape) still do not fit and are dropped with their mappings.
 
 ## License
 
-The plugin is distributed under MIT AND ISC. See [plugins/file-icons/LICENSE](plugins/file-icons/LICENSE) for the component licenses and third-party notices.
+The plugin is distributed under MIT. See [plugins/file-icons/LICENSE](plugins/file-icons/LICENSE) for the notices.

@@ -1,5 +1,35 @@
 # Changelog
 
+## 2.0.0
+
+- Switch icon shapes and associations to Atom Material Icons
+  (`AtomMaterialUI/a-file-icon-idea` with its `iconGenerator` submodule,
+  MIT). The plugin now ships 2011 colour SVG icons: 1626 in `fileIcons`
+  entries covering 2596 extensions and 1901 complete file names, and 1763
+  in `directoryIcons` entries covering 4157 complete folder names (385
+  dedicated folder shapes and 1378 file shapes reused by icon name).
+- Folder associations now cover common folders such as `server`, `db`,
+  `database`, `src`, `tests`, `lib`, `app`, `docs`, `config` and
+  `node_modules`.
+- Icons live in `icons/files/` and `icons/folders/`. Path-scoped rules and
+  unsupported wildcard tokens are dropped; four shapes that exceed 16 KiB
+  (`koka`, `leo`, `lex`, `subatom`) are dropped with their mappings.
+- Require Winc `>=0.4.1` (folder icons and the 16 MiB icon budget).
+
+## 1.2.0
+
+- Add folder icons: 43 `directoryIcons` entries cover the 58 complete folder
+  names converted from the directory table of Atom file-icons 2.1.47, including
+  `.git`, `.github`, `node_modules`, `.vscode` and `CVS`. Hidden-name suffix
+  rules (such as `\.git$`) contribute the hidden folder name itself; complex
+  regexes, path rules and 3 folder names without an SVG shape are dropped.
+- A folder whose name equals an SVG icon file name also uses that icon (for
+  example `database`, `python` or `api`), adding 786 folder names. The manifest
+  has 789 `directoryIcons` entries covering 844 folder names in total.
+- 13 of the folder icons are not reachable through file rules; their SVG shapes
+  are added, bringing the plugin to 789 icons.
+- Require Winc `>=0.4.1`, the first release with `directoryIcons` support.
+
 ## 1.1.0
 
 - Ship the full catalogue: 776 colour SVG icons in 777 `fileIcons` entries,

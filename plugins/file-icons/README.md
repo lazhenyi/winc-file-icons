@@ -2,31 +2,28 @@
 
 English · [简体中文](README.zh-CN.md)
 
-Colourful file-type icons for Winc, ported from Atom's [`file-icons`](https://github.com/file-icons/atom) package. Icons are drawn in the file tree, Git views, editor tabs, quick open, search results and the menus that list files. Any name not listed here keeps the built-in Winc icon.
+Colourful file and folder icons for Winc, based on [Atom Material Icons](https://github.com/AtomMaterialUI/a-file-icon-idea). File icons are drawn in the file tree, Git views, editor tabs, quick open, search results and the menus that list files. Folder icons are drawn in the file tree, Git commit views, remote folder pickers and plugin page trees. Any name not listed here keeps the built-in Winc icon.
 
 ## What is included
 
-This release ships 776 colour SVG icons in 777 `fileIcons` entries. Together they cover **2004 extensions** and **1029 complete file names**: 3033 of the 3294 mappings that the declarative format can express (92.1%).
+This release ships 2011 colour SVG icons in 1626 `fileIcons` entries and 1763 `directoryIcons` entries. The file entries cover **2596 extensions** and **1901 complete file names**. The directory entries cover **4157 complete folder names**, including `server`, `db`, `database`, `src`, `tests`, `lib`, `app`, `docs`, `config` and `node_modules`; 385 entries use dedicated folder shapes from `icons/folders/` and 1378 reuse file shapes from `icons/files/` because the folder name equals the icon's file name.
 
-The rules come from the 2089 file rules of `file-icons` 2.1.47. Of its 903 icon classes, 854 have a redistributable SVG shape; 776 of them are reachable through literal extension or complete-file-name rules and are all included here. Each icon is drawn in the colour of the rule that contributes most of its mappings.
-
-> **Current Winc limit.** Winc caps a plugin at 64 `fileIcons` entries (`MAX_FILE_ICONS` in `crates/winc-config/src/plugin/file_icons.rs`; `maxItems: 64` in the manifest schema and in winc-registry), so this manifest is ahead of the schema until [DEEIX-AI/Winc#2792](https://github.com/DEEIX-AI/Winc/issues/2792) is resolved. `node tools/build.mjs --limit 64` builds a 64-entry subset for the current schema.
+The associations come from `icon_associations.json` (1792 rules) and `folder_associations.json` (351 rules) of the `iconGenerator` submodule. Path-scoped rules (77 file rules whose `pattern` contains `/`) and tokens containing `/` or unsupported wildcards are dropped, and the highest-priority rule wins each name. Folder associations win over icon-name matching.
 
 Not included, because the declarative manifest cannot express them:
 
-- regular expressions that do not reduce to a fixed extension or complete file name (for example `gruntfile.*.(?:[cm]?js|jsx)`);
-- rules that match whole paths instead of file names;
-- the dynamic detectors of the Atom package: hashbangs, modelines, grammar scopes, `.gitattributes` attributes and file signatures;
-- 49 icon classes whose SVG shape is not available under a redistributable license, and 78 whose names are only matched by the expressions above or are already claimed by a higher-priority rule (261 literal mappings have no icon with a shape).
+- rules that match a path rather than a name (for example `.github/.*\.ya?ml$` or `test/*.coffee`);
+- wildcard tokens that are not `*.ext` (for example `*_test.go` or `⚡*.blade.php`);
+- four oversized shapes that do not fit the 16 KiB per-icon limit after path compaction (`koka`, `leo`, `lex` and the folder shape `subatom`).
 
 ## Included icons
 
-All 776 icons are in [`icons/`](icons); [`plugin.json`](plugin.json) maps each of them to its extensions and complete file names. `code` has 139 extensions, so its entry is split into two to respect the 128-names-per-entry limit.
+File icons are in [`icons/files/`](icons/files) and folder icons are in [`icons/folders/`](icons/folders); [`plugin.json`](plugin.json) maps each icon to its extensions, complete file names and complete folder names.
 
 ## Compatibility
 
-File icons declared by plugins were added to Winc after v0.3.1030. The manifest therefore requires Winc `>=0.3.1031`.
+Folder icons declared by plugins (`directoryIcons`) were added to Winc after v0.4.0. The manifest therefore requires Winc `>=0.4.1`. The plugin's icons use up to 16 MiB of Winc's plugin icon memory budget, which v0.4.1 also raises from 8 MiB.
 
 ## Credits and license
 
-This plugin is distributed under **MIT AND ISC**. The rules come from [`file-icons/atom`](https://github.com/file-icons/atom) by Daniel Brooker, John Gardner and contributors (MIT). SVG shapes come from [`file-icons/icons`](https://github.com/file-icons/icons) (ISC), [`MFixx`](https://github.com/file-icons/MFixx) (MIT), [`Devicons`](https://github.com/vorillaz/devicons) 1.8.0 (MIT) and [`Octicons`](https://github.com/primer/octicons) 2.4.0 (MIT). Full texts are in [LICENSE](LICENSE).
+This plugin is distributed under **MIT**. Icons and associations come from [AtomMaterialUI/a-file-icon-idea](https://github.com/AtomMaterialUI/a-file-icon-idea) and its [iconGenerator](https://github.com/AtomMaterialUI/iconGenerator) submodule by Elior "Mallowigi" Boukhobza and contributors (MIT). Full text is in [LICENSE](LICENSE).

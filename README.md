@@ -4,6 +4,8 @@ Colourful file-type icons for [Winc](https://github.com/DEEIX-AI/Winc), packaged
 
 The installable plugin lives in [`plugins/file-icons`](plugins/file-icons). See its [README](plugins/file-icons/README.md) for features, the included icons and license notes.
 
+For the full icon pack, use [Winc v0.4.0](https://github.com/DEEIX-AI/Winc/releases/tag/v0.4.0) or later and search for **File Icons** (`lazhenyi.file-icons`) in the community plugin marketplace. Install and enable the plugin. The earlier 64-entry limit was removed in [Winc #2793](https://github.com/DEEIX-AI/Winc/pull/2793).
+
 ## Layout
 
 ```text
@@ -31,7 +33,7 @@ node tools/build.mjs \
   --octicons ../_sources/octicons
 ```
 
-Sources are optional arguments; the defaults are the sibling paths shown above. `--report-only` prints the selection statistics without writing files, and `--verbose` lists every chosen icon with its colour and mapping counts. The default build emits the complete catalogue (776 icons, 777 entries); `--limit N` restricts the selection to the N highest-coverage icons, and `--limit 64` rebuilds the 64-entry subset that fits the current 64-entry manifest cap (see DEEIX-AI/Winc#2792).
+Sources are optional arguments; the defaults are the sibling paths shown above. `--report-only` prints the selection statistics without writing files, and `--verbose` lists every chosen icon with its colour and mapping counts. The default build emits the complete catalogue (776 icons, 777 entries); `--limit N` restricts the selection to the N highest-coverage icons, and `--limit 64` remains available to build a reduced subset; it is not required for current Winc releases.
 
 Sources used for version 1.1.0:
 

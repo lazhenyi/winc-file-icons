@@ -10,8 +10,6 @@ This release ships 776 colour SVG icons in 777 `fileIcons` entries. Together the
 
 The rules come from the 2089 file rules of `file-icons` 2.1.47. Of its 903 icon classes, 854 have a redistributable SVG shape; 776 of them are reachable through literal extension or complete-file-name rules and are all included here. Each icon is drawn in the colour of the rule that contributes most of its mappings.
 
-> **Current Winc limit.** Winc caps a plugin at 64 `fileIcons` entries (`MAX_FILE_ICONS` in `crates/winc-config/src/plugin/file_icons.rs`; `maxItems: 64` in the manifest schema and in winc-registry), so this manifest is ahead of the schema until [DEEIX-AI/Winc#2792](https://github.com/DEEIX-AI/Winc/issues/2792) is resolved. `node tools/build.mjs --limit 64` builds a 64-entry subset for the current schema.
-
 Not included, because the declarative manifest cannot express them:
 
 - regular expressions that do not reduce to a fixed extension or complete file name (for example `gruntfile.*.(?:[cm]?js|jsx)`);
@@ -25,7 +23,9 @@ All 776 icons are in [`icons/`](icons); [`plugin.json`](plugin.json) maps each o
 
 ## Compatibility
 
-File icons declared by plugins were added to Winc after v0.3.1030. The manifest therefore requires Winc `>=0.3.1031`.
+The complete icon pack is supported by [Winc v0.4.0](https://github.com/DEEIX-AI/Winc/releases/tag/v0.4.0) and later stable releases: [Winc #2793](https://github.com/DEEIX-AI/Winc/pull/2793) removed the previous 64-entry `fileIcons` limit, and [winc-registry #66](https://github.com/DEEIX-AI/winc-registry/pull/66) updated the registry schema.
+
+In Winc, open the community plugin marketplace, search for **File Icons** (`lazhenyi.file-icons`), then install and enable it. No reduced build is needed. The registered 1.1.0 manifest declares `>=0.3.1031`; v0.4.0 is the recommended stable release for the full pack.
 
 ## Credits and license
 

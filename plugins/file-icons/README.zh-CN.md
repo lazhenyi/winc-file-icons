@@ -10,8 +10,6 @@
 
 规则来自 `file-icons` 2.1.47 的 2089 条文件规则。其 903 个图标类中，854 个有可再分发的 SVG 形状，其中 776 个可以通过字面扩展名或完整文件名规则命中，已全部包含。每个图标使用为其贡献最多映射的那条规则的颜色。
 
-> **当前 Winc 限制。** Winc 每个插件最多允许 64 个 `fileIcons` 条目（`crates/winc-config/src/plugin/file_icons.rs` 的 `MAX_FILE_ICONS`，清单 schema 和 winc-registry 中为 `maxItems: 64`），因此本清单在 [DEEIX-AI/Winc#2792](https://github.com/DEEIX-AI/Winc/issues/2792) 解决前超出 schema 限制。`node tools/build.mjs --limit 64` 可生成符合当前 schema 的 64 条目子集。
-
 以下内容无法用声明式清单表达，未包含在内：
 
 - 无法化简为固定扩展名或完整文件名的正则规则（例如 `gruntfile.*.(?:[cm]?js|jsx)`）；
@@ -25,7 +23,9 @@
 
 ## 兼容性
 
-插件声明文件图标的功能在 Winc v0.3.1030 之后加入，因此清单要求 Winc `>=0.3.1031`。
+完整图标包适用于 [Winc v0.4.0](https://github.com/DEEIX-AI/Winc/releases/tag/v0.4.0) 及后续正式版：[Winc #2793](https://github.com/DEEIX-AI/Winc/pull/2793) 已移除原先 `fileIcons` 条目的 64 条上限，[winc-registry #66](https://github.com/DEEIX-AI/winc-registry/pull/66) 也已更新注册表 schema。
+
+在 Winc 中打开社区插件市场，搜索 **File Icons**（`lazhenyi.file-icons`），安装并启用即可，无需重新生成精简版图标包。已注册的 1.1.0 清单声明 `>=0.3.1031`；完整图标包推荐使用 v0.4.0 正式版或更高版本。
 
 ## 致谢与许可
 

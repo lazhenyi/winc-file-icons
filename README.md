@@ -28,11 +28,7 @@ tools/build.mjs             generator (Node.js 18+, no dependencies)
 node tools/build.mjs --source ../_sources/a-file-icon-idea
 ```
 
-<<<<<<< HEAD
 `--source` accepts either the `a-file-icon-idea` checkout or its `iconGenerator` submodule folder; the default is the sibling path `../_sources/a-file-icon-idea/iconGenerator`. `--report-only` prints the conversion statistics without writing files, `--verbose` lists every written icon and its size, and `--out` writes to another folder.
-=======
-Sources are optional arguments; the defaults are the sibling paths shown above. `--report-only` prints the selection statistics without writing files, and `--verbose` lists every chosen icon with its colour and mapping counts. The default build emits the complete catalogue (776 icons, 777 entries); `--limit N` restricts the selection to the N highest-coverage icons, and `--limit 64` remains available to build a reduced subset; it is not required for current Winc releases.
->>>>>>> a4cb067af8b142ef0e49bd5a96d9252055b259bc
 
 Sources used for version 2.0.0:
 

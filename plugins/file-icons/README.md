@@ -8,11 +8,7 @@ Colourful file and folder icons for Winc, based on [Atom Material Icons](https:/
 
 This release ships 2011 colour SVG icons in 1626 `fileIcons` entries and 1763 `directoryIcons` entries. The file entries cover **2596 extensions** and **1901 complete file names**. The directory entries cover **4157 complete folder names**, including `server`, `db`, `database`, `src`, `tests`, `lib`, `app`, `docs`, `config` and `node_modules`; 385 entries use dedicated folder shapes from `icons/folders/` and 1378 reuse file shapes from `icons/files/` because the folder name equals the icon's file name.
 
-<<<<<<< HEAD
 The associations come from `icon_associations.json` (1792 rules) and `folder_associations.json` (351 rules) of the `iconGenerator` submodule. Path-scoped rules (77 file rules whose `pattern` contains `/`) and tokens containing `/` or unsupported wildcards are dropped, and the highest-priority rule wins each name. Folder associations win over icon-name matching.
-=======
-The rules come from the 2089 file rules of `file-icons` 2.1.47. Of its 903 icon classes, 854 have a redistributable SVG shape; 776 of them are reachable through literal extension or complete-file-name rules and are all included here. Each icon is drawn in the colour of the rule that contributes most of its mappings.
->>>>>>> a4cb067af8b142ef0e49bd5a96d9252055b259bc
 
 Not included, because the declarative manifest cannot express them:
 
@@ -26,13 +22,7 @@ File icons are in [`icons/files/`](icons/files) and folder icons are in [`icons/
 
 ## Compatibility
 
-<<<<<<< HEAD
 Folder icons declared by plugins (`directoryIcons`) were added to Winc after v0.4.0. The manifest therefore requires Winc `>=0.4.1`. The plugin's icons use up to 16 MiB of Winc's plugin icon memory budget, which v0.4.1 also raises from 8 MiB.
-=======
-The complete icon pack is supported by [Winc v0.4.0](https://github.com/DEEIX-AI/Winc/releases/tag/v0.4.0) and later stable releases: [Winc #2793](https://github.com/DEEIX-AI/Winc/pull/2793) removed the previous 64-entry `fileIcons` limit, and [winc-registry #66](https://github.com/DEEIX-AI/winc-registry/pull/66) updated the registry schema.
-
-In Winc, open the community plugin marketplace, search for **File Icons** (`lazhenyi.file-icons`), then install and enable it. No reduced build is needed. The registered 1.1.0 manifest declares `>=0.3.1031`; v0.4.0 is the recommended stable release for the full pack.
->>>>>>> a4cb067af8b142ef0e49bd5a96d9252055b259bc
 
 ## Credits and license
 
